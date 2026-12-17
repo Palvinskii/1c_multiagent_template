@@ -56,7 +56,7 @@ Before handoff, map each acceptance criterion to an operation and observable out
 
 For a tracked task, place the design directly in the [task workspace](../workflows/task/README.md) under `artifacts/`. Give the initiator its relative path, approval evidence, affected steps and remaining questions. Reference the original `TASK.md` and the applicable changes in the task's `DECISIONS.md`.
 
-- With UI changes, give the Designer actors, forms, actions, states, restrictions and expected feedback. Include the approved mockups in the subsequent handoff.
+- Follow the [UI handoff](../workflows/ui-design.md) for each scenario. Explain whether the Designer is needed. Include the brief in the architecture or supply the initiator with the visual-only brief for the task plan when architecture is missing. Check the returned mockup against approved behavior and resolve architectural questions before requesting owner approval.
 - Give the Microarchitect the agreed scope, affected objects, responsibilities, invariants, failure cases and acceptance criteria for the next functional area. If no UI changes are needed, go directly to the Microarchitect.
 
 ## Exceptions

@@ -10,6 +10,8 @@ Apply [task access](../../../../AGENTS.md#task-access) before retrieving context
 
 ## Ownership and independence
 
+During architecture review, apply the [UI handoff](../ui-design.md) to determine which steps need a Designer. Record routing and approval references in the existing plan.
+
 - The initiator maintains the three shared documents. Other roles provide decisions, neutral status and handoffs. Keep open questions distinct from approved changes. A changed requirement triggers a review of affected steps and acceptance criteria.
 - Store shared design documents, mockups, procedure graphs and agreed interfaces directly in `artifacts/`. Reference them by relative path from the plan. Keep implementation sources and executable tests in their normal project locations.
 - Developer stores working documents only in `artifacts/developer/`. QA stores its working documents only in `artifacts/qa/`. Neither may read the other's documents. Select allowed paths before searches or Git operations. Do not recursively load all artifacts or copy private evidence into shared files.
