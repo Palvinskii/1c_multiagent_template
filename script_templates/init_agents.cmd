@@ -8,7 +8,7 @@ for %%I in (".") do if /i "%%~nxI"=="script_templates" (
 )
 
 REM Add agent-specific directories without modifying Bootstrap.
-for %%D in (doc\index ai\global\agents ai\global\skills ai\global\standards ai\global\workflows ai\global\tools ai\local\agents ai\local\skills ai\local\standards ai\local\tools) do (
+for %%D in (tasks doc\index ai\global\agents ai\global\skills ai\global\standards ai\global\workflows ai\global\tools ai\local\agents ai\local\skills ai\local\standards ai\local\tools) do (
     if not exist "%%D\" (
         mkdir "%%D" || goto :error
     )
