@@ -1,0 +1,6 @@
+# BSL modules and procedures
+
+- Follow project naming, prefixes and [1C module structure](https://its.1c.ru/db/content/v8std/src/400/100/i8100455.htm). Place code in the appropriate region and execution context. Limit exports to the agreed interface. Document purpose, parameter types, mutation, return types and significant effects using [1C procedure guidance](https://its.1c.ru/db/content/v8std/src/400/100/i8100453.htm). Explain non-obvious constraints close to the code.
+- Verify signatures and all affected callers against the target metadata and available platform APIs. Reuse supported project or БСП mechanisms. Keep server calls and transferred data bounded. Avoid a remote call or database lookup per row. Apply [query checks](queries.md) when reading sets of data.
+- Respect transaction ownership. Keep transactions short, acquire locks consistently, handle rollback at the owning boundary and preserve diagnostic information. Avoid user interaction and long external operations within a transaction. Check partial failure, retry safety and concurrent updates where applicable.
+- Check syntax, module contexts, diagnostics and changed execution paths. Exercise success and relevant failure paths without altering live data. Return unclear contracts before making behavior-changing fixes.

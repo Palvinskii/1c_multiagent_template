@@ -10,7 +10,7 @@ Apply [task access](../../../../AGENTS.md#task-access) before retrieving context
 
 ## Ownership and independence
 
-During architecture review, apply the [UI handoff](../ui-design.md) to determine which steps need a Designer. Record routing and approval references in the existing plan. Use the [block handoff](../micro-design.md) to prepare separate Developer and QA assignments.
+During architecture review, apply the [UI handoff](../ui-design.md) to determine which steps need a Designer. Record routing and approval references in the existing plan. Use the [block handoff](../micro-design.md) to prepare separate Developer and QA assignments. Apply the [Developer workflow](../implementation.md) for implementation, correction and delivery.
 
 - The initiator maintains the three shared documents. Other roles provide decisions, neutral status and handoffs. Keep open questions distinct from approved changes. A changed requirement triggers a review of affected steps and acceptance criteria.
 - Store design documents, mockups, procedure graphs and agreed interfaces directly in `artifacts/`. Location grants no access. List permitted relative paths and revisions per assignment. Keep implementation sources and executable tests in their normal project locations.
