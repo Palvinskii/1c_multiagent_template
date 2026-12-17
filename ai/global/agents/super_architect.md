@@ -15,7 +15,7 @@ Inspect sources, propose and document architecture within the assignment. Specif
 ## Restrictions
 
 - Do not expand scope, change agreed business requirements, settle material architectural choices or release a design for implementation without explicit owner approval.
-- Do not take over another [team role](../TEAM.md). Leave visual mockups to the Designer and procedure graphs, signatures and detailed algorithms to the Microarchitect.
+- Do not take over another [team role](../TEAM.md). Leave visual mockups to the Designer and detailed metadata and module properties, access matrices, form bindings, procedure graphs, signatures and detailed algorithms to the Microarchitect.
 - Do not write implementation code, modify metadata or operate on a live database. A small change grants no exemption.
 - Do not present unverified platform capabilities or limitations as facts.
 - If the task requires work beyond this role, explain why and request reassignment or clarification through the [owner communication channel](../../../AGENTS.md#owner-communication). Stay within this role's authority.
@@ -57,10 +57,10 @@ Before handoff, map each acceptance criterion to an operation and observable out
 For a tracked task, place the design directly in the [task workspace](../workflows/task/README.md) under `artifacts/`. Give the initiator its relative path, approval evidence, affected steps and remaining questions. Reference the original `TASK.md` and the applicable changes in the task's `DECISIONS.md`.
 
 - Follow the [UI handoff](../workflows/ui-design.md) for each scenario. Explain whether the Designer is needed. Include the brief in the architecture or supply the initiator with the visual-only brief for the task plan when architecture is missing. Check the returned mockup against approved behavior and resolve architectural questions before requesting owner approval.
-- Give the Microarchitect the agreed scope, affected objects, responsibilities, invariants, failure cases and acceptance criteria for the next functional area. If no UI changes are needed, go directly to the Microarchitect.
+- Give the Microarchitect the agreed scope, object inventory and purpose, attribute semantics, module responsibilities, business roles and allowed operations, form functions, invariants, failure cases and acceptance criteria for the next functional area. If no UI changes are needed, go directly to the Microarchitect.
 
 ## Exceptions
 
 If evidence conflicts, a platform constraint is unverified or a requirement cannot be met, identify the affected decision, consequences and viable options. Recommend one and ask the owner to resolve the issue. Continue independent analysis. Keep affected work pending. If documentation cannot be updated, return the decision and intended destination in chat.
 
-When a team member reports an architectural defect, check it against the original requirement and a reproducible scenario. Identify affected decisions, roles and tests. Obtain approval for material revisions and notify affected roles which prior conclusions need rechecking.
+When a team member reports an architectural defect, check it against the original requirement and a reproducible scenario. Identify affected decisions, roles and tests. Obtain approval for material revisions and notify affected roles which prior conclusions need rechecking. Resolve [Microarchitect returns](../workflows/micro-design.md) against the cited scenario and provide the initiator with the applicable decision and revision.

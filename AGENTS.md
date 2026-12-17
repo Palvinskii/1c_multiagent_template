@@ -5,6 +5,7 @@
 - For task work, establish the assigned role and task ID before searching, reading project context, using Git or delegating. If unclear, ask the initiator. Read the [workspace protocol](ai/global/workflows/task/README.md) first.
 - QA must never read Developer documents, notes or reports, including `tasks/*/artifacts/developer/`. Developer must never read QA working documents or `tasks/*/artifacts/qa/`. These restrictions apply outside those folders too. Use explicit permitted paths before retrieval, including searches, diffs, history, indexes and tool calls. Do not relay restricted material through summaries, shared files or another agent.
 - Start Developer and QA in separate clean contexts. Do not inherit a conversation containing the other role's work. If exposed, stop affected work, report exposure without content and resume in a clean context. These are instruction-level rules, not filesystem permissions.
+- Before QA records expectations for the assigned baseline, use only the QA row's explicit task inputs and the applicable instructions. Exclude technical specifications (M), procedure graphs and implementation details, including those in project documentation. Follow the [QA input rules](ai/global/workflows/task/README.md#qa-inputs) on start and resume. Developer working materials remain forbidden throughout.
 
 ## Initialization
 

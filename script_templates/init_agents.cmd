@@ -15,7 +15,7 @@ for %%D in (tasks doc\index ai\global\agents ai\global\skills ai\global\standard
 )
 
 REM Create missing documentation files only.
-for %%F in (AGENTS.md ai\global\PROJECT_RULES.md doc\PROJECT_SUMMARY.md doc\ARCHITECTURE.md doc\ROADMAP.md doc\DECISIONS.md doc\index\INDEX.md ai\global\COMMON.md ai\global\TEAM.md ai\global\agents\super_architect.md ai\global\agents\designer.md ai\local\COMMON.md ai\local\agents\super_architect.md ai\local\agents\designer.md) do (
+for %%F in (AGENTS.md ai\global\PROJECT_RULES.md doc\PROJECT_SUMMARY.md doc\ARCHITECTURE.md doc\ROADMAP.md doc\DECISIONS.md doc\index\INDEX.md ai\global\COMMON.md ai\global\TEAM.md ai\global\agents\super_architect.md ai\global\agents\designer.md ai\global\agents\micro_architect.md ai\local\COMMON.md ai\local\agents\super_architect.md ai\local\agents\designer.md ai\local\agents\micro_architect.md) do (
     if not exist "%%F" (
         type nul > "%%F" || goto :error
     )

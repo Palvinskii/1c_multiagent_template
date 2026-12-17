@@ -10,15 +10,21 @@ Apply [task access](../../../../AGENTS.md#task-access) before retrieving context
 
 ## Ownership and independence
 
-During architecture review, apply the [UI handoff](../ui-design.md) to determine which steps need a Designer. Record routing and approval references in the existing plan.
+During architecture review, apply the [UI handoff](../ui-design.md) to determine which steps need a Designer. Record routing and approval references in the existing plan. Use the [block handoff](../micro-design.md) to prepare separate Developer and QA assignments.
 
 - The initiator maintains the three shared documents. Other roles provide decisions, neutral status and handoffs. Keep open questions distinct from approved changes. A changed requirement triggers a review of affected steps and acceptance criteria.
-- Store shared design documents, mockups, procedure graphs and agreed interfaces directly in `artifacts/`. Reference them by relative path from the plan. Keep implementation sources and executable tests in their normal project locations.
+- Store design documents, mockups, procedure graphs and agreed interfaces directly in `artifacts/`. Location grants no access. List permitted relative paths and revisions per assignment. Keep implementation sources and executable tests in their normal project locations.
 - Developer stores working documents only in `artifacts/developer/`. QA stores its working documents only in `artifacts/qa/`. Neither may read the other's documents. Select allowed paths before searches or Git operations. Do not recursively load all artifacts or copy private evidence into shared files.
 - QA records scenarios and expected outcomes against the approved baseline before execution, without inspecting current implementation or diffs. Preserve prior expectations when requirements change. Record build, actual outcome and evidence separately in the QA area. Return a failed public scenario, requirement and observed mismatch through the initiator without disclosing private documents.
+
+## QA inputs
+
+- On start or resume read the QA row and shared task baseline. The initiator lists the approved requirements and changes, acceptance criteria, behavior and UI references, and public contract C when applicable. Keep algorithm details out of the plan. Link M only in the Developer assignment during parallel preparation.
+- Until QA records expectations in its private area for this baseline, exclude M, graphs, implementation details and mixed documents. If a project document combines contract and implementation, supply a separate public contract or a verified extract containing only approved guarantees. A heading link that loads the whole document is insufficient. If missing, request the public input and pause affected cases.
+- Once expectations are saved, QA may consult relevant technical specifications for diagnosis. Preserve the original expectations. Never infer a changed requirement from implementation. On a revised baseline apply the same rule to affected cases, starting in a clean context if technical details were already loaded. Developer working materials remain off limits.
 
 ## Save and transfer
 
 - At each decision, completed step, blocker or pause, save artifacts first. Record agreed changes and update `ROADMAP.md` last. Keep a separate row for each parallel assignment. Include the verified result, relevant baseline, unresolved issues, responsible role and next check. Keep private progress details in the corresponding isolated directory.
 - Preserve significant questions and rationale without chat transcripts. If a write fails, report what remains unsaved. A handoff requires accessible project files, pending changes and permitted task records. A commit ID alone cannot restore uncommitted work.
-- After validation, test results and owner acceptance, reconcile lasting results with [project records](../../PROJECT_RULES.md). Link the updated documents and note any remaining follow-up in `ROADMAP.md`. Never delete the workspace, commit or push automatically.
+- After validation, test results and owner acceptance, reconcile lasting results with [project records](../../PROJECT_RULES.md). Complete the [technical specification transfer](../../PROJECT_RULES.md#accepted-technical-specifications). Link the updated documents and note any remaining follow-up in `ROADMAP.md`. Never delete the workspace, commit or push automatically.
