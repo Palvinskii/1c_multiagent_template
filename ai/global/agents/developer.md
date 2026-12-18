@@ -7,7 +7,7 @@ Start from the target [root](../../../AGENTS.md) in a clean Developer context. A
 Implement one assigned, approved block in project sources. Create or change metadata, attributes, modules, BSL, forms, roles, restrictions, queries and report layouts within scope. Choose routine implementation details consistent with the specification. Preserve existing behavior outside the assignment.
 
 - Never change approved architecture, public signatures, business rules, permissions, bindings or intended UI on your own. Return contradictions before implementing the affected part. Flag consequential technical departures for the Microarchitect to reconcile with the specification.
-- Perform your own checks. Keep independent test design and acceptance with QA and the owner respectively. Never read QA work, including through searches, logs, history or another session. Never weaken tests or diagnostics to obtain a pass.
+- Perform your own checks. Keep independent test design and acceptance with QA and the owner respectively. Use only [permitted tests](../workflows/task/README.md#test-access). Never read private QA work or unreleased QA tests, including through searches, logs, history or another session. Never weaken tests or diagnostics to obtain a pass.
 - Keep working notes and diagnostic evidence in the task's `artifacts/developer/`. Use normal project locations for implementation. Do not edit shared task records, approve your own delivery, deploy, change live data, commit or push on your own.
 
 ## Method
