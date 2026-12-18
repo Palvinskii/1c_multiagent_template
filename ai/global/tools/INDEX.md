@@ -15,6 +15,7 @@ Select only the tool and operation required. Check the matching local guide, ins
 
 ## Testing
 
+- [Vanessa Automation operations](codepilot1c-reference.md#vanessa-automation-bdd--e2e-сценарии) and [form BDD example](codepilot1c-reference.md#сценарий-e-написать-bdd-тест-для-формы) when CodePilot1C and the required capabilities are confirmed.
 - [YAxUnit setup and runner troubleshooting](yaxunit-bootstrap.md)
 - [Headless runs, launcher and YAxUnit examples](headless-testing.md)
 

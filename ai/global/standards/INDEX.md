@@ -1,21 +1,22 @@
 # 1C standards selector
 
-Use this index for implementation and related reviews. It routes to project checks derived from 1C guidance. Confirm the applicable official standard and project version when a rule affects a decision.
+The approved task and role workflows govern scope, access and evidence. Apply all relevant **Project checks**. Imported guides offer techniques to evaluate against the contract, target platform and official standards. Their commands, reporting thresholds and team conventions have no authority here. Escalate conflicting instructions under [initialization](../../../AGENTS.md#initialization).
 
-1. **Scope.** Classify by behavior, planned edits and dependencies, including embedded queries, event handlers and generated artifacts. Read only the index and the topics needed for the next change. Combine all matching rows.
-2. **Implement.** Before working on a topic read its file and check the same relative path under `ai/local/`, including the local index. Apply the [root conflict rules](../../../AGENTS.md#initialization). Reuse unchanged material in context. If a new concern appears, load its topic before proceeding. For an uncovered concern check the project standards and official guidance. Flag missing evidence and pause only decisions that depend on it.
-3. **Verify.** Reclassify the actual scoped diff and affected callers. Apply missed topics and recheck affected work. Keep topic paths, relevant local additions, results and gaps in the role's working notes. On resume recheck changed rules. No separate checklist file is required.
+1. Start with the observable operation and role. Designers and architects use approved requirements. QA follows [QA inputs](../workflows/task/README.md#qa-inputs) and [testing](../workflows/testing.md), including on resume. No implementation diff or technical design to form expectations.
+2. Combine matching checks. Check the local index and each matching local file. For long guides inspect headings first and read relevant sections with prerequisites and exceptions. Expand when scope changes or evidence is missing. Pause affected decisions if required guidance is unavailable.
+3. Developer and Validator recheck actual changes, dependencies and callers against their assignments. Validator uses the [validation workflow](../workflows/validation.md) for source D, including local edits and evidence gaps. Other roles check their own outputs. Keep paths, findings and gaps in permitted records.
 
-| Topic | Project checks | Additional rules by task |
+| Topic | Project checks | Optional guidance by operation |
 |---|---|---|
-| Metadata, objects or extensions | [Metadata](metadata/metadata.md) | [EDT object integrity and UUIDs](metadata/mdo-integrity.md) |
-| Access and record restrictions | [Permissions](access/access.md) | Also check [queries](queries/queries.md) when selection depends on visibility |
-| BSL modules and handlers | [BSL](code/bsl.md) | [Style and transactions](code/bsl-coding-standards.md), [strict types](code/bsl-strict-types.md), [async calls](code/bsl-async.md) |
+| Metadata, migrations, objects or extensions | [Metadata](metadata/metadata.md) | [EDT object integrity and UUIDs](metadata/mdo-integrity.md) |
+| Privileges, access and record restrictions | [Permissions](access/access.md) and [queries](queries/queries.md) when selection depends on visibility | [RLS considerations](queries/bsl-query-optimization.md#влияние-rls) |
+| BSL modules, handlers or transactions | [BSL](code/bsl.md) | [Style](code/bsl-coding-standards.md), [concurrent writes and locks](code/bsl-coding-standards.md#конкурентность-и-блокировки), [strict types](code/bsl-strict-types.md), [async calls](code/bsl-async.md) |
 | Code review or rework | [BSL](code/bsl.md) | [Review](code/bsl-code-review.md), [anti-patterns](code/bsl-anti-patterns.md), [refactoring](code/bsl-refactoring.md) |
-| Queries, report data sets, repeated reads or volume changes | [Correctness and cost](queries/queries.md) | [Optimization](queries/bsl-query-optimization.md) after checking semantics |
+| Queries, report data sets, repeated reads or volume changes | [Correctness and cost](queries/queries.md). For restricted data also apply [access](access/access.md). Preserve denial vs partial visibility. | [Optimization](queries/bsl-query-optimization.md) only after checking semantics. See [RLS conditions](queries/bsl-query-optimization.md#влияние-rls) |
 | Managed forms and report presentation | [UI](ui/ui.md) | [Taxi 8.3](ui/bsl-form-design-8.3.md), [8.5 differences](ui/bsl-form-design-8.5.md), [layout](ui/form-layout-rules.md), [pictures](ui/common-pictures.md) |
-| Form code | [UI](ui/ui.md) and [BSL](code/bsl.md) | [Events and client/server calls](ui/bsl-form-module-rules.md), [reserved names](ui/bsl-form-reserved-names.md) |
-| Planning how to test a feature | [Testability](testing/testability.md) | Choose observable criteria and available test levels within the approved scope |
+| Manual Form.form edits, new form attributes, attribute IDs or keyboard shortcuts | [UI](ui/ui.md) and [metadata](metadata/metadata.md) | [Form.form](metadata/mdo-integrity.md#formform-написанный-руками-значения-перечислений-сверять-с-соседними-формами), [attribute IDs](metadata/mdo-integrity.md#id-реквизита-формы-дубль-молча-обнуляет-соседний-реквизит), [shortcuts](metadata/mdo-integrity.md#сочетания-клавиш) |
+| Form code or client/server calls | [UI](ui/ui.md) and [BSL](code/bsl.md) | [Events and client/server calls](ui/bsl-form-module-rules.md), [reserved names](ui/bsl-form-reserved-names.md) |
+| Planning how to test a feature | [Microarchitect](../workflows/micro-design.md) or [QA inputs](../workflows/task/README.md#qa-inputs) and [testing](../workflows/testing.md) by role | [Testability](testing/testability.md) and [tools](../tools/INDEX.md#testing) |
 
 For a role-only change select metadata and access. For a color-only change select UI. For a form handler reading restricted balances combine UI, BSL, queries and access. Select detailed rules only as needed.
 
