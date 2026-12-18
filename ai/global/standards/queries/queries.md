@@ -13,7 +13,7 @@ Apply to new and modified queries, data composition system (СКД) data sets an
 - Predict join cardinality. For two one-to-many sources, check multiplication before summing. Aggregate to the required key first when appropriate. Do not mask an incorrect join with `РАЗЛИЧНЫЕ`. Check unmatched rows of left joins and conditions on the right table in `ГДЕ`.
 - Distinguish NULL, empty references, zero and absent rows. Use defaults only when the contract equates them. For `ПЕРВЫЕ` define a deterministic order and tie handling if the selected row matters. When splitting an OR, test overlapping branches before using `ОБЪЕДИНИТЬ ВСЕ`.
 - Use [virtual table parameters](https://1c-dn.com/library/using_filters_in_queries_with_virtual_tables/) for early restriction only when semantics agree. With `СрезПоследних`, filtering a non-dimension attribute inside the slice finds the latest matching record. Filtering afterwards tests the latest record overall. Check a key with an older match and a newer non-match.
-- Inspect implicit joins through composite references. Narrow a type with `ВЫРАЗИТЬ` only with a justified type constraint and defined handling for other types. See [1C 654](https://its.1c.ru/db/content/v8std/src/300/200/i8100654.htm). Apply [access checks](access.md) for restricted selections.
+- Inspect implicit joins through composite references. Narrow a type with `ВЫРАЗИТЬ` only with a justified type constraint and defined handling for other types. See [1C 654](https://its.1c.ru/db/content/v8std/src/300/200/i8100654.htm). Apply [access checks](../access/access.md) for restricted selections.
 
 ## 3. Verify execution and cost
 
