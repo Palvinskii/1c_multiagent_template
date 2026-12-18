@@ -30,14 +30,7 @@ Only explicitly cleared independent criteria may proceed. Hold dependent criteri
 
 Route through the initiator. Preserve original findings and link responses by ID.
 
-| Finding | Recipient and return |
-|---|---|
-| Implementation, metadata or enforceable standard mismatch | Developer corrects or supplies contrary source evidence. |
-| Impossible signature, access mapping, binding, algorithm or inconsistent C and M | Microarchitect reconciles the specification and affected contracts. |
-| Approved layout or feedback is defective | Designer revises the UI through review. |
-| Scope, policy, permissions or architecture conflict | Superarchitect resolves within mandate or asks the owner. Policy precedes presentation. |
-| Runtime-only uncertainty or a disputed QA observation | QA verifies behavior on a cleared target. Validator compares the public reproduction against approved design and sources. Never dismiss a runtime failure solely from inspection. |
-| Unresolved tradeoff or recurring disagreement without new evidence | Initiator brings alternatives and impact to the owner. Keep affected work pending. |
+Use [common routing](task/README.md#returns). For disputed conformance compare the public reproduction with the approved design and source snapshot. Never dismiss a runtime failure from inspection alone. Recheck each original finding against the corrected scope.
 
 ## Changes and withdrawal
 
@@ -46,4 +39,4 @@ A QA failure triggers investigation. It does not automatically withdraw all clea
 1. On any change to requirements, design, source content or delivery, whoever discovers it informs the initiator. Suspend affected clearance immediately. Record the event, time, reason, V, scope and affected attempts in the plan. Notify QA and the responsible roles. If impact is uncertain, hold the whole dependent block.
 2. Validator traces changed inputs and consumers. QA independently identifies affected cases. Record the rationale for retaining unaffected results. A new D or S requires a new conclusion covering the current pair. Reference earlier evidence only for demonstrably unchanged checks. QA reruns affected cases and never counts a result from another S as a pass on this delivery.
 3. Each QA attempt retains the exact V and scope in force at start. A withdrawal stops affected execution safely. Preserve interrupted evidence and exclude revoked coverage. A subsequent V cannot authorize an earlier attempt retroactively, even for the same S. Retest affected cases under the new V.
-4. At restart, before QA reports and before owner acceptance, the initiator reconciles the current approved inputs, D, S, effective V per criterion and QA evidence. Check withdrawal history, including changes since the last attempt. If identity, status or coverage is uncertain, record the gap and withhold readiness for that scope. Keep owner acceptance separate.
+4. At restart, before QA reports and before owner acceptance, the initiator reconciles the current approved inputs, D, S, effective V per criterion and QA evidence. Check withdrawal history, including changes since the last attempt. If identity, status or coverage is uncertain, record the gap and withhold readiness for that scope. Keep owner acceptance separate. Apply [whole-task coverage](task/README.md#whole-task-coverage) before declaring the task ready.

@@ -12,14 +12,7 @@ Apply the [task protocol](task/README.md) and [owner communication](../../../AGE
 
 Route through the initiator. Cite step, operation or element, baseline, observed conflict, impact, options, recommendation and the needed decision. Continue independent work.
 
-| Issue | Action |
-|---|---|
-| Implementation differs from approved behavior | Developer reproduces, corrects and reruns affected checks. |
-| C and M disagree, signature is infeasible, object properties or bindings are missing | Microarchitect resolves details and identifies affected callers. |
-| Business meaning, data ownership, permission policy or module boundaries must change | Superarchitect reviews with the owner. Obtain revised approvals before proceeding. |
-| Layout or visual state is unclear | Designer clarifies by element ID. Route conflicts involving rights or behavior to the Superarchitect first. |
-| Validator reports a mismatch | Compare cited source and criterion, correct implementation or return conflicting evidence. Request revalidation on the new revision. |
-| QA reports a failure | Use only the public scenario, expected guarantee, observed mismatch and delivery ID relayed by the initiator. Reproduce independently. Request validation of the correction before QA repeats the check. Never request private QA records. |
+Use [common routing](task/README.md#returns). Reproduce implementation deviations independently from the public scenario and delivery. Compare the cited location and criterion, correct or provide contrary evidence, then request revalidation before QA retests. Never request private QA records.
 
 ## Delivery
 

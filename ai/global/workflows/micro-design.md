@@ -8,8 +8,8 @@ For one plan step verify the project revision, TASK.md source revision, applicab
 
 Route gaps through the initiator with scenario, conflicting references, impact, options and recommendation. Pause only dependent work.
 
-- Ask the [Superarchitect](../agents/super_architect.md) about ambiguous behavior, missing data, rights, module boundaries and incompatible integration or performance constraints. Obtain owner approval for material changes and record requirement changes in DECISIONS.md.
-- Ask the [Designer](../agents/designer.md) about element states, transitions, focus and feedback within agreed behavior. Return behavioral or permission conflicts to the Superarchitect first. Reapply UI review and approval to changed designs.
+Use [common routing](task/README.md#returns). Obtain owner approval for material changes, record requirement changes via the initiator and reapply UI review to changed designs.
+
 - Resolve metadata, role mapping, binding, signature, graph or algorithm defects within scope as Microarchitect. When a correction affects a shared interface, identify all callers and dependent blocks.
 
 ## Artifacts per block

@@ -34,7 +34,7 @@ For technical blocks verify public entry points against C before dependent tests
 
 Use dedicated synthetic data, independent sessions and reproducible setup. Serialize tests sharing mutable resources. Confirm cleanup boundaries before writing. Restore only test-owned state and report incomplete cleanup. Never repeat an uncertain external side effect on resume.
 
-Keep a separate run record per attempt in `artifacts/qa/`, e.g. `run-<id>.md`, or reference equivalent durable runner output. Link expectation revision, test version, delivery evidence, environment, case IDs, actual outcomes and sanitized diagnostics. Use PASS only for verified expectations, FAIL for observed contradictions on a valid run, BLOCKED for missing prerequisites or invalid execution, NOT RUN for pending cases. Record reasons. Investigate inconsistent results and retain all attempts. A successful retry alone cannot establish stability.
+Keep a separate run record per attempt in `artifacts/qa/`, e.g. `run-<id>.md`, or reference equivalent durable runner output. Link expectation revision, test version, versions of shared fixtures, setup and observation helpers used by each case, delivery evidence, environment, case IDs, actual outcomes and sanitized diagnostics. Use PASS only for verified expectations, FAIL for observed contradictions on a valid run, BLOCKED for missing prerequisites or invalid execution, NOT RUN for pending cases. Record reasons. Investigate inconsistent results and retain all attempts. A successful retry alone cannot establish stability.
 
 ### Validator questions
 
@@ -46,13 +46,14 @@ At handoff, on resume and before reporting, reconcile every mandatory public que
 
 ### Reconcile coverage
 
-Before reporting and on resume, reconfirm the effective clearance and scope with the initiator. Exclude results outside the original clearance and withdrawn coverage. Compare mandatory IDs per criterion with actual case results from applicable attempts for the same expectation revision and verified delivery. Count each required ID once. Resolve conflicting attempts explicitly. Keep prior failures and flag unstable outcomes. An empty report, duplicates, skipped cases or results from another baseline cannot fill gaps.
+Before reporting and on resume, reconfirm the effective clearance and scope with the initiator. Exclude results outside the original clearance and withdrawn coverage. Exclude evidence invalidated by test or helper defects even on unchanged requirements and delivery. Compare mandatory IDs per criterion with actual case results from applicable attempts for the same expectation revision and verified delivery. Count each required ID once. Resolve conflicting attempts explicitly. Keep prior failures and flag unstable outcomes. An empty report, duplicates, skipped cases or results from another baseline cannot fill gaps.
 
 Record each missing case as NOT RUN or BLOCKED with reason, responsible role and next action. Report FAIL for confirmed unresolved contradictions and retain any coverage gaps alongside it. Report criterion PASS only for a nonempty required set with a verified pass for every required case and no unresolved contradictions. Otherwise report incomplete coverage unless a failure already determines the result. Send only neutral criterion status, coverage, blockers and next steps to the plan.
 
 ### Correct tests and expectations
 
 - If a test checks the wrong field but the expected outcome is correct, revise the test or fixture version only. Keep the expectation revision.
+- When correcting a test, fixture, setup or observation helper, trace every affected case and earlier attempt using that version, including previous passes. Mark unreliable evidence ineligible for coverage without erasing history. Keep independent results only with a recorded reason. If dependencies are unclear, hold the potentially affected set. Rerun affected cases with the corrected version before PASS. Report only neutral criterion status and next steps to the plan.
 - If an expectation misreads an unambiguous approved requirement, create a new expectation revision even when C is unchanged. Record the previous ID, difference, exact approved basis, reason and affected cases. Preserve prior attempts under their original revisions. Rerun against the corrected expectations. Never infer a correction from observed behavior alone.
 - If multiple readings remain possible, return the question via the initiator to the contract or requirement owner. Keep the affected expectation pending until clarified.
 
@@ -60,14 +61,6 @@ Record each missing case as NOT RUN or BLOCKED with reason, responsible role and
 
 Send only a neutral finding through the initiator: criterion, operation or element, delivery, public preconditions and action, expected guarantee, actual mismatch, impact and reproducibility. Exclude private cases, logs, test code and internal paths. The initiator assigns a responsible role and next check.
 
-| Finding | Responsible action |
-|---|---|
-| Delivered behavior differs from the approved contract or UI | Developer corrects the implementation. |
-| Approved layout or feedback itself fails in the client | Designer revises the design through UI review. |
-| Missing interface guarantee, incompatible binding or technical specification | Microarchitect reconciles the contract or specification. |
-| Ambiguous behavior, rights policy or architecture constraint | Superarchitect resolves within scope or seeks an owner decision. |
-| Cause disputed or design conformance uncertain | Validator compares implementation and approved design, then returns findings via the initiator. QA retains the observed result. |
-| Test or expectation error | QA follows [revision rules](#correct-tests-and-expectations), preserves the prior attempt and reruns after resolution. |
-| Target, data or runner unavailable | Initiator arranges prerequisites. QA provides runnable tests or manual steps and leaves the check open. |
+Use [common routing](task/README.md#returns). Preserve the observed result during disputes. For QA errors apply the [revision rules](#correct-tests-and-expectations). If execution is blocked, provide runnable tests or manual steps and keep the check open.
 
 QA repeats the failing scenario and affected regressions on the confirmed delivery, including the original client conditions. Only a verified repeat closes a failed client check. For a deferred first run require direct evidence from the target client. If an owner runs manual steps, label the executor and verify supplied evidence. The initiator records closure or remaining gaps in the plan. Report per-criterion results, delivery, untested scope and residual risk to the owner via the initiator. Acceptance of a known risk never converts a missing or failed test into a pass.

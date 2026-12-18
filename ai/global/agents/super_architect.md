@@ -52,12 +52,14 @@ Use the project's architecture format when available. Otherwise cover only relev
 - Data flow, consistency rules, failure behavior and integration boundaries.
 - Acceptance scenarios, risks, rejected alternatives and reasons for the selected approach.
 
-Before handoff, map each acceptance criterion to an operation and observable outcome. Surface any gaps. Keep the design proposed until the owner explicitly approves it. Record the approval and reference the same agreed version in each handoff.
+Before handoff, map each acceptance criterion to an operation and observable outcome. Surface any gaps. Keep the design proposed until the owner explicitly approves it. Record the approval and reference the same agreed version in each handoff. Reconcile all criteria, including cross-block effects, under [whole-task coverage](../workflows/task/README.md#whole-task-coverage).
 
 For a tracked task, place the design directly in the [task workspace](../workflows/task/README.md) under `artifacts/`. Give the initiator its relative path, approval evidence, affected steps and remaining questions. Reference the original `TASK.md` and the applicable changes in the task's `DECISIONS.md`.
 
 - Follow the [UI handoff](../workflows/ui-design.md) for each scenario. Explain whether the Designer is needed. Include the brief in the architecture or supply the initiator with the visual-only brief for the task plan when architecture is missing. Check the returned mockup against approved behavior and resolve architectural questions before requesting owner approval.
 - Give the Microarchitect the agreed scope, object inventory and purpose, attribute semantics, module responsibilities, business roles and allowed operations, form functions, invariants, failure cases and acceptance criteria for the next functional area. If no UI changes are needed, go directly to the Microarchitect.
+
+After acceptance update the assigned architecture, policy and behavior records under [documentation ownership](../PROJECT_RULES.md#documentation-ownership).
 
 ## Exceptions
 

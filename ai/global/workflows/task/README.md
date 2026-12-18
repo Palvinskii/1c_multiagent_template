@@ -4,9 +4,34 @@ Apply [task access](../../../../AGENTS.md#task-access) before retrieving context
 
 ## Start or resume
 
+For QA, [QA inputs](#qa-inputs) take precedence over general retrieval steps. Start from the initiator's verified QA assignment and safe references only. Do not open an unclassified plan, source or decision file to determine whether it is safe.
+
 1. Read the assigned task's `ROADMAP.md` for the current step, dependencies, project revision, pending changes, blockers and next action. Check `TASK.md` for the original requirement or its versioned reference.
 2. Apply only approved changes from `DECISIONS.md`. Identify the effective baseline by source revision and decision IDs. Use the same baseline for implementation and QA. If the source is inaccessible, ambiguous or inconsistent, return the affected question to the initiator.
 3. Check permitted artifacts and the actual working state against the last recorded result. Recheck uncertain results before continuing. Never repeat a side effect just because its record is incomplete.
+
+## Whole-task coverage
+
+The Superarchitect reconciles all original acceptance criteria with approved changes, including external requirements and cross-block behavior. Preserve stable IDs or assign them with versioned source anchors. Give the initiator the active set and the basis for each addition, change or retirement. Never silently remove or reuse an ID.
+
+Before assigning work, after changes and before acceptance, the initiator compares that set with the union of plan assignments in both directions. Each active ID needs named blocks, exactly one accountable participant for the combined outcome, dependencies and a final verification step. Resolve missing IDs, competing owners, orphan assignments and unsupported exclusions before releasing affected work. Route ambiguous scope to the owner.
+
+For each criterion require applicable validation and evidence on the final target delivery and current expectation revision. For shared criteria require a distinct integrated result. Passing individual blocks cannot cover an omitted interaction. Link evidence in the plan and keep gaps explicit. Record any owner risk decision separately from proven coverage.
+
+## Returns
+
+Send the initiator the affected ID, baseline, public evidence, impact and next check. Hold dependent work only. The initiator identifies the cause, names one correction owner per finding and records the response and verification. Split independent defects. Preserve role isolation. Resolve policy before presentation.
+
+| Cause | Recipient |
+|---|---|
+| Implementation, metadata or mandatory standard deviation | Developer |
+| Contract, signature, binding, role mapping or technical specification defect | Microarchitect |
+| Layout, visual state or feedback within approved behavior | Designer |
+| Business behavior, rights policy, data ownership, architecture or integration boundary | Superarchitect, with owner approval for material changes |
+| Disputed conformance or unclear cause | Validator investigates before assignment of the correction |
+| Runtime verification, test, observation or fixture defect | QA |
+| Environment, missing access or unavailable tooling | Initiator arranges prerequisites |
+| Unresolved tradeoff or repeated disagreement without new evidence | Initiator presents alternatives and impact to the owner |
 
 ## Ownership and independence
 
@@ -25,7 +50,9 @@ During architecture review, apply the [UI handoff](../ui-design.md) to determine
 
 ## QA inputs
 
-- On start or resume read the QA row and shared task baseline. The initiator lists the approved requirements and changes, acceptance criteria, behavior and UI references, and public contract C when applicable. Keep algorithm details out of the plan. Link M only in the Developer assignment during parallel preparation. Include the neutral [mandatory questions](../testing.md#validator-questions) and their current disposition.
+- Keep TASK.md, DECISIONS.md and neutral plan entries focused on behavior and approved scope. Put implementation rationale in M or the technical architecture and link it without reproducing details. Before QA retrieval the initiator verifies each allowed input, including external pages and open questions. If a source is mixed, supply a verified behavior-only extract with source revision, decision and criterion IDs. Keep the original authoritative. Reissue on change. If no safe version exists, pause affected preparation and request it through the initiator.
+
+- On start or resume use only the verified QA row and permitted baseline. The initiator lists the approved requirements and changes, acceptance criteria, behavior and UI references, and public contract C when applicable. Keep algorithm details out of the plan. Link M only in the Developer assignment during parallel preparation. Include the neutral [mandatory questions](../testing.md#validator-questions) and their current disposition.
 - Until QA records expectations in its private area for this baseline, allow QA to resume its own private records for this baseline. Exclude M, graphs, implementation details and mixed documents. If a project document combines contract and implementation, supply a separate public contract or a verified extract containing only approved guarantees. A heading link that loads the whole document is insufficient. If missing, request the public input and pause affected cases.
 - Once expectations are saved, QA may consult relevant technical specifications for diagnosis. Preserve the original expectations. Never infer a changed requirement from implementation. On a revised baseline apply the same rule to affected cases, starting in a clean context if technical details were already loaded. Developer working materials remain off limits.
 
