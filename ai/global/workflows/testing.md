@@ -22,7 +22,7 @@ Choose relevant checks:
 
 ## 2. Match the delivery
 
-Before any run or rerun the initiator records the positive Validator result for the affected scope and delivery. QA checks that reference and [test isolation](../COMMON.md#test-isolation). Missing, stale or negative validation blocks dependent execution. Continue independent preparation. If validation is withdrawn during a run, stop affected checks safely, preserve evidence as pending and request renewed validation before retesting.
+Before any run or rerun the initiator records the positive Validator result for the affected scope and delivery. QA checks that reference and [test isolation](../COMMON.md#test-isolation). Missing, stale or negative validation blocks dependent execution. Continue independent preparation. If validation is withdrawn during a run, stop affected checks safely, preserve evidence as pending and request renewed validation before retesting. Follow [withdrawal rules](validation.md#changes-and-withdrawal). Record the original clearance ID, scope, delivery and start time with each attempt. On withdrawal record time, reason, affected cases and interruption. Never reassign an earlier attempt to a later verdict.
 
 The initiator maps the approved C and M revisions or visual package to a unique delivery ID in the plan, using build and deployment evidence. Keep M references in the Developer row. Give QA the public baseline, intended ID, target and a permitted way to verify the installed delivery. Distinguish changed extensions, rights and uncommitted inputs. A matching signature, branch or commit alone is insufficient.
 
@@ -36,9 +36,17 @@ Use dedicated synthetic data, independent sessions and reproducible setup. Seria
 
 Keep a separate run record per attempt in `artifacts/qa/`, e.g. `run-<id>.md`, or reference equivalent durable runner output. Link expectation revision, test version, delivery evidence, environment, case IDs, actual outcomes and sanitized diagnostics. Use PASS only for verified expectations, FAIL for observed contradictions on a valid run, BLOCKED for missing prerequisites or invalid execution, NOT RUN for pending cases. Record reasons. Investigate inconsistent results and retain all attempts. A successful retry alone cannot establish stability.
 
+### Validator questions
+
+At handoff, on resume and before reporting, reconcile every mandatory public question from the plan against the applicable clearance and criterion. Never open the technical conclusion to recover a missing question. Ask the initiator for the neutral entry. QA chooses how to test.
+
+- Map the question privately to existing case IDs, add a case in a new expectation revision preserving earlier expectations, or record a blocker and next action. For a late question derive any new expectation from approved inputs under the same independence rules. Reuse existing results only if the recorded evidence actually answers the question and the baseline is still valid.
+- Return only the question ID, coverage status, outcome or gap and next action to the initiator. Mapping alone does not prove success. Missing, unanswered or blocked mandatory questions prevent criterion PASS. Refer scope expansion for approval.
+- When clearance changes on the same delivery, check the effective time and dependencies. Stop affected cases, preserve attempt history and exclude withdrawn results. Continue unaffected cases only under confirmed independent clearance.
+
 ### Reconcile coverage
 
-Before reporting and on resume, compare mandatory IDs per criterion with actual case results from applicable attempts for the same expectation revision and verified delivery. Count each required ID once. Resolve conflicting attempts explicitly. Keep prior failures and flag unstable outcomes. An empty report, duplicates, skipped cases or results from another baseline cannot fill gaps.
+Before reporting and on resume, reconfirm the effective clearance and scope with the initiator. Exclude results outside the original clearance and withdrawn coverage. Compare mandatory IDs per criterion with actual case results from applicable attempts for the same expectation revision and verified delivery. Count each required ID once. Resolve conflicting attempts explicitly. Keep prior failures and flag unstable outcomes. An empty report, duplicates, skipped cases or results from another baseline cannot fill gaps.
 
 Record each missing case as NOT RUN or BLOCKED with reason, responsible role and next action. Report FAIL for confirmed unresolved contradictions and retain any coverage gaps alongside it. Report criterion PASS only for a nonempty required set with a verified pass for every required case and no unresolved contradictions. Otherwise report incomplete coverage unless a failure already determines the result. Send only neutral criterion status, coverage, blockers and next steps to the plan.
 
