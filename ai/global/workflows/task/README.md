@@ -19,7 +19,7 @@ During architecture review, apply the [UI handoff](../ui-design.md) to determine
 
 ## Test access
 
-- Developer may read and run previously accepted executable tests within scope. Keep new or modified QA tests isolated until QA completes independent verification for that revision and the initiator records release of the executable tests. Reapply isolation to new revisions. Private plans, notes, reports and logs remain restricted.
+- Developer may read and run previously accepted executable tests within scope. Keep new or modified QA tests isolated at whole-file granularity. The initiator may release a specific file revision only after QA confirms every check in it has completed independent verification. One pending, blocked or unexecuted check keeps the entire revision closed, including excerpts and diagnostic output. Record the release in the plan. Reapply isolation to new revisions. Private plans, notes, reports and logs remain restricted.
 - Select permitted paths and revisions before retrieval. Limit searches, diagnostics, builds and CI output at source. A shared folder, test extension or existing file name does not authorize access to unreleased edits.
 - If mixed results cannot be separated before exposure, skip the broad command. Ask the initiator to arrange an isolated check or route it to QA after validation. Return neutral findings only. Apply root clean-context recovery on accidental exposure.
 
