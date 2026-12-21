@@ -12,6 +12,7 @@ Apply [BSL](code/bsl.md) for BSL changes. Read the matching sections below befor
 
 | Operation | Required sections |
 |---|---|
+| Changed BSL behavior or names, even without export changes | [Method semantics and internal conditions](code/bsl.md#method-semantics) |
 | New or changed exports, including contract design | [Exported interfaces](code/bsl.md#exported-interfaces), [naming](code/bsl-coding-standards.md#процедуры-и-функции), [description](code/bsl-coding-standards.md#описание-экспортного-метода) |
 | Change module layout or placement | [Module structure](code/bsl-coding-standards.md#структура-модулей) |
 | Change query text or results | [Query checks](queries/queries.md) and [BSL queries](code/bsl-coding-standards.md#запросы) |
