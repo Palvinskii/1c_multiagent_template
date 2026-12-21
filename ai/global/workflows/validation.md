@@ -10,6 +10,12 @@ Follow the [task protocol](task/README.md). The initiator maintains the plan. Th
 
 Check the current stage and impact against [coverage](task/README.md#whole-task-coverage) at intake and on revision. Reassess affected clearance even on unchanged sources. Separate missing review evidence from tests still due under a valid clearance. Never equate permission to test with production readiness.
 
+## Whole-block conclusion
+
+For [owner code review](task/README.md#owner-code-review) state separately in the existing conclusion whether the complete approved block is implemented and integrable on the reviewed revision. Independently trace every required normal path and refusal through actual bindings and dependencies. Reconcile new elements back to consumers using the [completeness criteria](implementation.md#block-completeness) and authorized sources, without opening private work records. Check indirect dispatch and reachable conditions. Flag missing functionality, unused additions and unsupported integration claims. State the missing scope or evidence on any partial review.
+
+A known deviation requires return, an unverified required link remains blocked. Distinguish checks reserved for QA from missing implementation. The whole-block conclusion does not change the individual QA clearance rules below.
+
 ## Issue a conclusion
 
 Save a new stable ID V per review in `artifacts/V-<id>.md` or an equivalent immutable project reference. Include reviewer, date, scope, approved input revisions, D, S, build evidence, checks performed, gaps, findings and prior V when applicable. Record each criterion once:

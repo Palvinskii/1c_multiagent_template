@@ -9,15 +9,15 @@ Apply [project records](../../PROJECT_RULES.md#readable-deliverables) within the
 
 ## Start with the decision
 
-In plain Russian say who will do what, what they will see, what changed since the last approval and what still needs a decision. Give the recommendation, its cost and the main risk. If nothing requires approval, say what the reader can use. Separate agreed behavior, proposals, assumptions and measurements. Never reconstruct missing policy from code.
+In plain Russian identify the actor or trigger, intended effect, available evidence of completion or lack of confirmation, what changed since the last approval and what still needs a decision. Give the recommendation, its cost and the main risk. If nothing requires approval, say what the reader can use. Separate agreed behavior, proposals, assumptions and measurements. Never reconstruct missing policy from code.
 
 ## Show how it works
 
-Walk through one realistic operation using the names people see in 1C. Include a boundary that changes the outcome. Explain uncommon terms on first use. In the technical part map the same example to exact objects, types, responsibilities and guarantees within the reader's scope. Use a table when several states differ. Skip empty sections.
+Walk through one realistic operation using the names people see in 1C. For background work name the trigger and how the result can be checked, even if nobody sees it directly. Include a meaningful boundary when applicable. Explain uncommon terms on first use. In the technical part map the same example to exact objects, types, responsibilities and guarantees within the reader's scope. Use a table when several states differ. Skip empty sections.
 
-- Opaque: «По D42 применять сценарий B1, подробнее в Q18».
-- Readable, for a design with an initial reconciliation: «До первой сверки поиск недоступен. Во время очередного обновления пользователь может искать по последнему готовому набору данных». State separately what happens if the initial check fails, or ask for the missing rule.
-- Ambiguous: «Проверяет товар». If the operation accepts any filled item reference, write «Проверяет, что передана заполненная ссылка на номенклатуру. Вид номенклатуры не проверяет». If only goods are permitted, the same sentence describes a defect. Verify the distinction before choosing a name.
+- Form: replace «Доступ согласно решению» with «После утверждения заявки поле суммы доступно только для чтения».
+- Report: replace «Учитываются все документы» with «Итог включает проведённые документы за выбранный период. Черновики исключены».
+- Background operation: replace «Письмо доставлено» with «Почтовый сервер принял письмо. Подтверждения доставки адресату нет» when that is all the evidence shows.
 
 These examples illustrate wording only. Use the target project's facts. For exported interfaces apply the [export checks](../../standards/code/bsl.md#exported-interfaces). Keep internal task codes in traceability, outside API comments.
 

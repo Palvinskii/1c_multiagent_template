@@ -14,6 +14,14 @@ Route through the initiator. Cite step, operation or element, baseline, observed
 
 Use [common routing](task/README.md#returns). Reproduce implementation deviations independently from the public scenario and delivery. Compare the cited location and criterion, correct or provide contrary evidence, then request revalidation before QA retests. Never request private QA records.
 
+## Block completeness
+
+On the exact proposed revision verify the applicable build or load, real integration and representative normal and failure outcomes through supported entry points on an authorized isolated target. Apply [test access](task/README.md#test-access) and [isolation](../COMMON.md#test-isolation) before any execution. Arrange missing permissions or environment through the initiator. Without required evidence report partial progress only.
+
+Trace forward from each agreed operation to its result and back from every new product element to a justified consumer or supported contract. Exclude temporary stubs, unconditional failures replacing normal paths, unreachable required branches, unused methods and speculative scaffolding. Verify indirect use from actual metadata bindings, event subscriptions, scheduled jobs or dynamic dispatch and their activation conditions. A dead call site or artificial invocation proves nothing. Investigate uncertain usage before removing anything. Preserve unrelated work.
+
+Return scope, revision, integration evidence and gaps in the existing handoff. Follow [owner code review](task/README.md#owner-code-review) even when directly launched.
+
 ## Delivery
 
 For affected exports include the [coverage summary](../standards/code/bsl.md#exported-interfaces) in the existing delivery. Keep method-level evidence in the Developer area. Report incomplete diagnostics separately.

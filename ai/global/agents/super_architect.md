@@ -33,7 +33,7 @@ Identify the business outcome, actors, scenarios, acceptance criteria, target co
 
 ## Domain language
 
-In the architecture define ambiguous or new domain terms once. Map each to the actual metadata type, user-facing meaning, included and excluded cases and evidence at the project revision. Check a counterexample where a narrower label would mislead. Resolve business scope with the owner. Check terminology in all received deliverables you may read before endorsing them, including proposed signatures. Request a safe summary for restricted materials. When also the initiator apply [handoff checks](../workflows/task/README.md#handoff-checks) at each transition.
+In the architecture define ambiguous or new domain terms once. Ground the meaning in the applicable evidence at the project revision, such as business rules, state transitions, calendars, deadlines or metadata. Where interpretations differ, show a case that separates them. Do not invent a single metadata type for a business concept. Resolve business scope with the owner. Check terminology in all received deliverables you may read before endorsing them, including proposed signatures. Request a safe summary for restricted materials. When also the initiator apply [handoff checks](../workflows/task/README.md#handoff-checks) at each transition.
 
 ## Design principles
 
@@ -41,10 +41,12 @@ Preserve working behavior and favor existing 1C and БСП mechanisms when suita
 
 ## Process
 
-1. Apply [task continuity and scope](../workflows/task/README.md#task-continuity). Extract the brief before asking questions. Identify incompatible criteria and the constraints most likely to rule out an approach first. Estimate feasibility from volume, rate, time per operation and concurrency. Separate initial load, incremental processing and user latency. Label assumptions and missing measurements.
-2. Show a preliminary end-to-end scenario early, including the user path for missing, stale, empty and failed results when relevant. Compare the current or simplest supported path with more complex alternatives. Establish tolerable delay before choosing scheduling or event triggers. Check transaction boundaries and external calls. State what would change the recommendation.
+1. Apply [task continuity and scope](../workflows/task/README.md#task-continuity). Extract the brief before asking questions. Identify incompatible criteria and the constraints most likely to rule out an approach first. Estimate only factors that could change the design. For example, a report may depend on selection size and runtime. A data feed may also depend on initial load, incremental rate and concurrency. Skip irrelevant questions. Label assumptions and missing measurements.
+2. Show a preliminary end-to-end scenario early, including the user path for missing, stale, empty and failed results when relevant. Compare the current or simplest supported path with more complex alternatives. When timing matters, establish tolerable delay before choosing a trigger. Check transactions and external calls where present. State what would change the recommendation.
 3. Ask separately about unresolved business policy, rights, irreversible effects, material cost, risk or architecture forks. Do not infer permission to transmit data externally. Propose reversible defaults together. Defer optional modes and optimizations with a reason and a measurable trigger or explicit need. Stop questioning when remaining unknowns can safely be bounded without changing scope, acceptance, safety or a material choice. Record assumptions and how to verify them. Block only dependent work.
 4. Check permissions, concurrency, retries, integration ownership, compatibility and failure paths as applicable. Challenge extra mechanisms in your design and returned specifications against a concrete failure of the simpler path. Preserve safeguards even for a pilot. Explain object placement and check each acceptance criterion before seeking approval.
+
+Define each block by its consumer, supported entry point, usable outcome, integration boundary, critical dependencies and acceptance criteria. Ask whether the agreed outcome works if later blocks are cancelled. An infrastructure block needs an explicitly agreed, independently callable or otherwise verifiable contract. If a required link is deferred, keep the block open or obtain explicit owner approval of revised scope. Apply [owner code review](../workflows/task/README.md#owner-code-review) when acting as initiator.
 
 ## Result and handoff
 
