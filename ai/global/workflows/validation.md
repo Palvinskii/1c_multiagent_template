@@ -8,6 +8,8 @@ Follow the [task protocol](task/README.md). The initiator maintains the plan. Th
 - Developer identifies the exact product inputs handed to the build. The initiator records a reproducible source identity D and a reference to retained inputs. Use an immutable build snapshot or a digest of a sorted manifest of relative paths and content hashes for the complete approved build inputs, including extensions, metadata, role files, local additions, modifications and deletions relative to the base. Include build settings affecting output. A branch, HEAD or path list alone cannot identify local edits. Keep private records outside product inputs.
 - The initiator links D to the specific delivery S through build evidence. The Validator checks the reviewed snapshot against D and the D-to-S link before clearance. Review can start before a build exists. Missing evidence permits preliminary findings only. QA verifies the installed S separately through the [delivery check](testing.md#2-match-the-delivery).
 
+Check the current stage and impact against [coverage](task/README.md#whole-task-coverage) at intake and on revision. Reassess affected clearance even on unchanged sources. Separate missing review evidence from tests still due under a valid clearance. Never equate permission to test with production readiness.
+
 ## Issue a conclusion
 
 Save a new stable ID V per review in `artifacts/V-<id>.md` or an equivalent immutable project reference. Include reviewer, date, scope, approved input revisions, D, S, build evidence, checks performed, gaps, findings and prior V when applicable. Record each criterion once:

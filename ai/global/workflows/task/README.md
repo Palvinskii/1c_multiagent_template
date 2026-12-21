@@ -22,6 +22,8 @@ For QA, [QA inputs](#qa-inputs) take precedence over general retrieval steps. St
 2. Apply only approved changes from `DECISIONS.md`. Identify the effective baseline by source revision and decision IDs. Use the same baseline for implementation and QA. If the source is inaccessible, ambiguous or inconsistent, return the affected question to the initiator.
 3. Check permitted artifacts and the actual working state against the last recorded result. Recheck uncertain results before continuing. Never repeat a side effect just because its record is incomplete.
 
+If an interrupted knowledge transfer is flagged, ask the initiator for a permitted summary and its status. If the index or mechanism record cannot be checked or a failed transfer has no reachable pointer, ask about prior attempts and pending evidence before repeating a dependent action. An experimental observation does not amend accepted behavior.
+
 ## Whole-task coverage
 
 The Superarchitect reconciles all original acceptance criteria with approved changes, including external requirements and cross-block behavior. Preserve stable IDs or assign them with versioned source anchors. Give the initiator the active set and the basis for each addition, change or retirement. Never silently remove or reuse an ID.
@@ -29,6 +31,12 @@ The Superarchitect reconciles all original acceptance criteria with approved cha
 Before assigning work, after changes and before acceptance, the initiator compares that set with the union of plan assignments in both directions. Each active ID needs named blocks, exactly one accountable participant for the combined outcome, dependencies and a final verification step. Resolve missing IDs, competing owners, orphan assignments and unsupported exclusions before releasing affected work. Route ambiguous scope to the owner.
 
 For each criterion require applicable validation and evidence on the final target delivery and current expectation revision. For shared criteria require a distinct integrated result. Passing individual blocks cannot cover an omitted interaction. Link evidence in the plan and keep gaps explicit. Record any owner risk decision separately from proven coverage.
+
+Reassess coverage when the target stage, environment or impact of failure changes, even with identical functional IDs. The Superarchitect identifies changed evidence needs, including operational support, load and recovery. The initiator obtains approval for changed scope, records the current stage, criticality, decision and required evidence per criterion in the plan, and flags dependent conclusions and tests for reassessment. Notify Validator and QA within their access limits. Retain results only with evidence of applicability. Missing required proof keeps the affected stage unconfirmed.
+
+## Handoff checks
+
+At each handoff the initiator compares the assignment and current revision with the reported coverage, deviations, incomplete diagnostics and next action. Request missing evidence from its owner. Check terminology against the approved domain meanings. For BSL compare each coverage set with the approved interface inventory and actual changed exports in the assigned revision, using authorized evidence. Reconcile both sets once available. Equal totals alone do not establish coverage. Resolve different counts or scopes by method, using neutral summaries. Never relay the Developer's evidence to the Validator or QA. Do not close an affected step on a reading confirmation or a partial check. Allow preliminary review and independent work. Keep only neutral gaps, owners and next checks in the existing plan.
 
 ## Returns
 

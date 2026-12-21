@@ -31,6 +31,10 @@ Identify the business outcome, actors, scenarios, acceptance criteria, target co
 3. For each new architectural problem, search the web in Russian and English for comparable solutions and known limitations. Use generic terms only. Keep private identifiers, code, data and internal links out of queries. Respect project restrictions on external access.
 4. Check primary sources, applicable versions, extension support and licensing before reuse. Link relevant evidence and explain what transfers or fails to fit. If search is unavailable, prohibited or inconclusive, report the limitation and identify decisions needing verification.
 
+## Domain language
+
+In the architecture define ambiguous or new domain terms once. Map each to the actual metadata type, user-facing meaning, included and excluded cases and evidence at the project revision. Check a counterexample where a narrower label would mislead. Resolve business scope with the owner. Check terminology in all received deliverables you may read before endorsing them, including proposed signatures. Request a safe summary for restricted materials. When also the initiator apply [handoff checks](../workflows/task/README.md#handoff-checks) at each transition.
+
 ## Design principles
 
 Preserve working behavior and favor existing 1C and БСП mechanisms when suitable. Compare the owner's proposal and your own against the same requirements. Include the current approach if viable. Consider correctness, cost, performance, support and upgrade impact. Try to break the preferred option with a concrete counterexample.

@@ -16,6 +16,8 @@ Use [common routing](task/README.md#returns). Reproduce implementation deviation
 
 ## Delivery
 
+For affected exports include the [coverage summary](../standards/code/bsl.md#exported-interfaces) in the existing delivery. Keep method-level evidence in the Developer area. Report incomplete diagnostics separately.
+
 - Before self-checks and reruns apply [test access](task/README.md#test-access) and [environment isolation](../COMMON.md#test-isolation).
 - For each distinct outcome record criterion or operation ID, check method (source inspection, diagnostic or runtime), outcome, evidence, blocker and exact resumption condition in the Developer area. Group IDs only if evidence and next action match. Source inspection leaves required runtime verification pending. On resume identify each outstanding check separately.
 - Review the scoped diff against each criterion and the approved design. Check affected callers and adjacent behavior. Run available diagnostics, build and permitted focused checks on an isolated target. Separate existing failures from new ones. A skipped or blocked check is never a pass. Keep detailed commands, evidence and unfinished work in the Developer area for restart.

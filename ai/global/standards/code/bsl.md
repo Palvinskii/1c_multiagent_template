@@ -4,3 +4,14 @@
 - Verify signatures and all affected callers against the target metadata and available platform APIs. Reuse supported project or БСП mechanisms. Keep server calls and transferred data bounded. Avoid a remote call or database lookup per row. Apply [query checks](../queries/queries.md) when reading sets of data.
 - Respect transaction ownership. Keep transactions short, acquire locks consistently, handle rollback at the owning boundary and preserve diagnostic information. Avoid user interaction and long external operations within a transaction. Check partial failure, retry safety and concurrent updates where applicable.
 - Check syntax, module contexts, diagnostics and changed execution paths. Exercise success and relevant failure paths without altering live data. Return unclear contracts before making behavior-changing fixes.
+
+## Exported interfaces
+
+For every new or changed exported procedure or function, including a changed result or effect under an unchanged signature, review the caller-facing description on its own. Check all applicable points.
+
+- State purpose in domain language. Match the method name, parameters and actual permitted types and values to the target metadata. Test the meaning with a boundary case such as a service when a name implies goods only. Use the project terminology from the architecture. If the wording and scope disagree, resolve the intended domain before changing either.
+- Explain each input, type, optional value and default, whether it changes and how the caller sees the change. For a function give the return type, fields of structures and collection elements, types, meaning, optionality and significant units. Use a stable documented public type if appropriate.
+- Distinguish a successful empty result, missing input, refusal and failure where applicable. State how errors surface. Describe observable effects such as register writes even for an error helper, external calls and repeat behavior. Keep task IDs, approval references and private reasoning out of module comments.
+- Then compare with the approved contract, metadata, all relevant branches, delegated effects and callers. A header, matching signature or successful diagnostic alone cannot establish correctness. Report contradictions by method. Never infer an undocumented guarantee.
+
+Developer and Validator independently enumerate affected exports from the scoped source change against the baseline. Include all exports in new modules. Identify removals and renames for caller and compatibility review. In each existing record give the source revision, modules, checked/total, failures and unchecked methods by name with reason and next check. Distinguish failed checks from pending diagnostics. Identify the checked set by an explicit list or all exports in a named scope minus listed exceptions. Report zero only after establishing scope.

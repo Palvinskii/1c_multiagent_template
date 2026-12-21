@@ -9,6 +9,8 @@
 
 ## Readable deliverables
 
+Before preparing or reviewing a substantive document for human approval or independent reuse, read and apply [owner-docs](skills/owner-docs/SKILL.md) and check its matching local path. Read the file directly if the host has no skill discovery. Apply it within role access only.
+
 Every role writes one current account for both the human reader and the receiving agent. Write owner-facing documents in plain Russian. Use descriptive headings, define abbreviations and identify objects, actors and actions by name before using IDs. Keep exact technical names where necessary. For approval, open with the outcome, what changed, material tradeoffs, open risks and the decision requested. Use tables or diagrams where they clarify relationships.
 
 - State the complete effective rule where it applies, including exceptions, failure and repeat behavior. On revision issue a coherent replacement for the affected deliverable. Keep prior approvals intact. A change list alone is insufficient.
@@ -21,6 +23,8 @@ Every role writes one current account for both the human reader and the receivin
 At acceptance update the existing indexed project description of the mechanism. Keep effective behavior separate from technical reasoning. Record significant constraints, rejected alternatives and why, pilot assumptions, residual risks, measurements with conditions, defect causes and regression checks. For deferred options state what evidence would justify reconsideration. Retain only relevant lessons. Distinguish observed facts from estimates and hypotheses. A previous compromise is open to review when conditions change.
 
 If work stops before acceptance, the initiator preserves reusable evidence in a clearly labelled experimental note within the relevant project document, or an indexed note in `doc/` if none exists. Record scope, revision, evidence, limitations and resumption condition. Do not change accepted behavior or treat trial designs as approved. Apply the same access controls, exclude private notes and record unresolved transfer in the task plan.
+
+If a transfer is incomplete, the initiator leaves a neutral pending notice in the mechanism document or its project index entry, even for a stopped experiment. Identify the mechanism, task ID, responsible contact and next check. Keep evidence in its permitted location. The notice grants no access. If both destinations are unavailable, notify the owner and retain the pending item in the task plan or a safe handoff. Clear the notice only after verifying transfer or documenting its resolution.
 
 ## Documentation ownership
 
