@@ -7,6 +7,21 @@
 - Reflect accepted outcomes in the relevant project documents and keep `doc/index/INDEX.md` current.
 - Preserve [task workspaces](workflows/task/README.md) during template updates. At acceptance transfer lasting decisions to `doc/DECISIONS.md` with references to the source and task. Never copy restricted working notes into shared documentation.
 
+## Readable deliverables
+
+Every role writes one current account for both the human reader and the receiving agent. Write owner-facing documents in plain Russian. Use descriptive headings, define abbreviations and identify objects, actors and actions by name before using IDs. Keep exact technical names where necessary. For approval, open with the outcome, what changed, material tradeoffs, open risks and the decision requested. Use tables or diagrams where they clarify relationships.
+
+- State the complete effective rule where it applies, including exceptions, failure and repeat behavior. On revision issue a coherent replacement for the affected deliverable. Keep prior approvals intact. A change list alone is insufficient.
+- Keep version IDs and links to decisions, evidence and changes in a separate traceability section within the same access boundary. Describe essential reasoning next to the choice in the appropriate technical document. A reader must never have to follow a decision ID, chat, earlier draft or task log to reconstruct current meaning.
+- Reuse stable, accessible project definitions by naming the document, revision, section and dependency. Include the meaning necessary for the recipient here. List any required companion artifacts and supply their exact approved revisions at handoff. No links or summaries that disclose restricted details.
+- Before approval and after a material change, read the deliverable as the intended recipient without the history. Check that the reader can explain the result and complete their assigned work using only the permitted package and named project dependencies. Return missing meaning to its author. Traceability and required source checks still apply. Never claim an independent run from a self-check.
+
+## Mechanism knowledge
+
+At acceptance update the existing indexed project description of the mechanism. Keep effective behavior separate from technical reasoning. Record significant constraints, rejected alternatives and why, pilot assumptions, residual risks, measurements with conditions, defect causes and regression checks. For deferred options state what evidence would justify reconsideration. Retain only relevant lessons. Distinguish observed facts from estimates and hypotheses. A previous compromise is open to review when conditions change.
+
+If work stops before acceptance, the initiator preserves reusable evidence in a clearly labelled experimental note within the relevant project document, or an indexed note in `doc/` if none exists. Record scope, revision, evidence, limitations and resumption condition. Do not change accepted behavior or treat trial designs as approved. Apply the same access controls, exclude private notes and record unresolved transfer in the task plan.
+
 ## Documentation ownership
 
 After owner acceptance the initiator assigns one author for each affected permanent record and tracks product acceptance separately from documentation completion. The Superarchitect updates behavior, policy and architecture. The Designer updates UI documentation and state maps, including visual-only work without a Microarchitect. The Microarchitect reconciles technical specifications where applicable. Developer, Validator and QA supply verified local details within their scope through the initiator, keeping private material private.

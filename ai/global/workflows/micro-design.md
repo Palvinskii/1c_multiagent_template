@@ -14,7 +14,7 @@ Use [common routing](task/README.md#returns). Obtain owner approval for material
 
 ## Artifacts per block
 
-Use stable block, operation and revision IDs. Record input references, unresolved checks and changes since the prior revision. Reuse existing approved definitions by reference.
+Use stable block, operation and revision IDs. Record input references, unresolved checks and changes since the prior revision. Apply [readable deliverables](../PROJECT_RULES.md#readable-deliverables). Keep traceability separate from the current description. Use meaningful names alongside codes. State effective definitions and list any versioned project dependencies.
 
 **Shared contract**, e.g. `artifacts/C-01-v1.md`. For each operation give criterion, actor, entry event or callable module and signature, typed inputs and outputs, optional values, preconditions, permissions, observable success, refusal, error and side effects. Include UI state references, repeat or concurrent behavior and measurable limits when required. Identify a supported test boundary. Keep algorithms, test scripts and private observations out. Never invent missing business outcomes.
 
@@ -23,6 +23,8 @@ Use stable block, operation and revision IDs. Record input references, unresolve
 ## Release and resume
 
 Before requesting approval, check readiness from each recipient's permitted inputs. For each independently testable operation, trace criterion → contract ID → callable signature, data operation or UI event → observable outcome. Verify that the technical specification references that ID and that object constraints, access matrix, bindings and call sites agree. Link existing definitions instead of copying them. If the outcome or invocation can only be inferred from the specification, correct the contract first. QA chooses its own cases.
+
+Check independent transfer before presenting the pair. Hide the decision log, previous drafts and chat for this content check only. The public contract must let a new tester derive expected outcomes without internal design. The contract and specification together must let a new implementer build the block without reconstructing earlier choices. The metadata inventory within the specification must identify each object, its properties, dependencies and creation order without historical lookups. Include applicable approved UI materials and named stable project dependencies. If a reader needs a missing fact, revise the responsible artifact and recheck consistency before approval. Keep actual QA isolated.
 
 For the pilot, use the approval rule below pending an owner decision on which blocks need separate approval.
 

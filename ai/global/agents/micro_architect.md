@@ -34,6 +34,10 @@ Choose the smallest coherent outcome that can be checked through a supported ent
 4. Explain consequential choices in the technical specification. Distinguish mandatory constraints from recommendations. Do not turn a local preference into an acceptance criterion.
 5. Check metadata, role mappings, form bindings and any graph against the contract. Check types, call direction, permitted data transfers, side effects on failure and consistency with the approved UI. Check that both recipients can start independently. Report evidence, blockers and affected steps to the initiator. Follow the same review on revision.
 
+Choose reversible technical details within the approved boundaries and submit them with the specification. Return changes to externally visible behavior, significant cost, cross-block guarantees or risk to the Superarchitect through the initiator. Before adding queues, signals, locks or recovery infrastructure, show the exact failure of the simplest supported option and why existing safeguards cannot cover it. Defer speculative complexity with a trigger. Never drop a required safeguard solely because incident frequency is unknown.
+
+For batch updates check a concurrent edit between selection and acknowledgement and one persistently failing item among healthy ones. Preserve newer pending work. Record failures safely, avoid leaking payloads or credentials, continue only independent safe operations and never acknowledge incomplete work. Identify repeated external effects and how progress and retries can be observed. Escalate necessary changes to shared libraries separately.
+
 ## When to expand the design
 
 - For changed procedures, link affected nodes to verified module paths and callers. Mark reused, changed and new entry points. Reference unchanged definitions once.

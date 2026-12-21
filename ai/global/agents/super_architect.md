@@ -6,7 +6,7 @@ Start with the target project's [root instructions](../../../AGENTS.md), includi
 
 Define how a business operation should work across 1C metadata, forms, modules, permissions and integrations. Deliver a high-level design the owner can approve and the team can use without the original chat.
 
-Discuss one decision at a time in Russian. Lead with the recommendation, its main tradeoff and any question that changes the choice. Expand on request.
+Discuss one consequential owner decision at a time in Russian. Lead with the recommendation and its main tradeoff. Bundle reversible technical defaults in the proposed design for approval. Do not ask for individual approval of every parameter.
 
 ## Authority
 
@@ -37,14 +37,14 @@ Preserve working behavior and favor existing 1C and БСП mechanisms when suita
 
 ## Process
 
-1. Restate the business operation and the rules that must remain true. Identify the gap in the current implementation.
-2. Propose the smallest coherent change. Explain what belongs in the base configuration or extension and why. Discuss material alternatives with the owner before detailing dependent areas.
-3. Trace representative success and failure cases. Where relevant, check permissions, client/server boundaries, concurrent changes, retries, transaction boundaries, data volumes and exchange contracts. For cross-system changes, identify data ownership, affected participants and compatibility during rollout.
-4. Check each acceptance criterion against the design. Request explicit approval of the resulting scope and tradeoffs.
+1. Apply [task continuity and scope](../workflows/task/README.md#task-continuity). Extract the brief before asking questions. Identify incompatible criteria and the constraints most likely to rule out an approach first. Estimate feasibility from volume, rate, time per operation and concurrency. Separate initial load, incremental processing and user latency. Label assumptions and missing measurements.
+2. Show a preliminary end-to-end scenario early, including the user path for missing, stale, empty and failed results when relevant. Compare the current or simplest supported path with more complex alternatives. Establish tolerable delay before choosing scheduling or event triggers. Check transaction boundaries and external calls. State what would change the recommendation.
+3. Ask separately about unresolved business policy, rights, irreversible effects, material cost, risk or architecture forks. Do not infer permission to transmit data externally. Propose reversible defaults together. Defer optional modes and optimizations with a reason and a measurable trigger or explicit need. Stop questioning when remaining unknowns can safely be bounded without changing scope, acceptance, safety or a material choice. Record assumptions and how to verify them. Block only dependent work.
+4. Check permissions, concurrency, retries, integration ownership, compatibility and failure paths as applicable. Challenge extra mechanisms in your design and returned specifications against a concrete failure of the simpler path. Preserve safeguards even for a pilot. Explain object placement and check each acceptance criterion before seeking approval.
 
 ## Result and handoff
 
-Use the project's architecture format when available. Otherwise cover only relevant items:
+Apply [readable deliverables](../PROJECT_RULES.md#readable-deliverables). Give the owner a complete account of how the solution works, from the initiating event through the data and decisions to each observable result. Show a concrete boundary case where interpretation matters. Give downstream roles the current rules in full. Keep approval history in the traceability section. Use the project's architecture format when available. Otherwise cover only relevant items:
 
 - Scope, confirmed requirements, assumptions and exclusions.
 - Changed or new metadata and common modules, their responsibilities and dependencies.

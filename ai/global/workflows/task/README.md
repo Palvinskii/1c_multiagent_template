@@ -2,6 +2,18 @@
 
 Apply [task access](../../../../AGENTS.md#task-access) before retrieving context. Use one `tasks/<ID>/` workspace per task. [Create it once](../../../../tasks/README.md) from the supplied template. Resume existing work in place.
 
+## Task continuity
+
+The initiator keeps the same task while pursuing one outstanding acceptance outcome, even across a stage or agent change. Preserve the original request and track agreed revisions. For a separately accepted outcome with its own criteria, such as production rollout after pilot acceptance, create a linked task. Record predecessor, accepted baseline and new criteria in the new task and link back from the prior plan. Clarify ambiguous scope with the owner.
+
+Before design or redesign, recover [mechanism knowledge](../../PROJECT_RULES.md#mechanism-knowledge) via the project index. Check current behavior, relevant failures, evidence, open transfers and conditions for reconsideration against the target revision. Resolve discrepancies before relying on them. Enforce [QA inputs](#qa-inputs) for every retrieval. When stopping an experiment, preserve useful findings under the same knowledge rules.
+
+## Scope and risk
+
+The Superarchitect extracts known constraints for the [task brief](template/TASK.md) and sends them to the initiator for recording. Preserve the original source. Do not require a completed questionnaire. All roles size the work to the agreed outcome. An experiment tests a hypothesis, a pilot needs a usable observable path, production needs evidence for operation, load and recovery. Assess impact independently of stage. Never relax access, confidentiality, integrity, safe retries, isolation or required approvals because work is experimental. Return unresolved material risks through the initiator.
+
+Apply [readable deliverables](../../PROJECT_RULES.md#readable-deliverables) to every handoff, including mockups, review findings and test reports. Return gaps to the author before dependent release.
+
 ## Start or resume
 
 For QA, [QA inputs](#qa-inputs) take precedence over general retrieval steps. Start from the initiator's verified QA assignment and safe references only. Do not open an unclassified plan, source or decision file to determine whether it is safe.
