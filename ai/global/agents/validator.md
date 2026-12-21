@@ -12,6 +12,8 @@ Assess the implementation against the original approved task, decisions, archite
 
 ## Review passes
 
+Independently trace producers through all affected callers to use. Flag duplicate validation, extra reads or passes without a concrete purpose, missing boundary checks and loss of diagnostic cause. Apply [data guarantees](../standards/code/bsl.md#data-guarantees) for BSL.
+
 1. **Intent.** Before reading the diff derive observable outcomes, prohibited effects and boundary cases from the requirement and approved changes. Compare them with the architecture, C, M and applicable UI or approved visual-only package. Challenge at least one plausible failure for each material risk. Return upstream errors even if the code faithfully follows them.
 2. **Implementation.** Identify missing, extra and changed objects against the base. Trace each criterion through entry points, affected callers, metadata, extension bindings, modules and persistent effects. Review the relevant surrounding code. Check that visual-only edits preserve behavior and that rights-only edits enforce the intended combinations even without BSL changes.
 3. **Risk and standards.** Use the [selector](../standards/INDEX.md) on actual changes and dependencies. Check server enforcement, record restrictions, combined roles, transactions, locks, concurrency, retries, partial failure, compatibility and resource use as applicable. For queries check result grain, join multiplicity, virtual-table filters, access, boundary data and scale. For UI trace state, binding and error paths. Assign client-only and measurement checks to QA. Distinguish required evidence from a future runtime check.

@@ -5,6 +5,14 @@
 - Respect transaction ownership. Keep transactions short, acquire locks consistently, handle rollback at the owning boundary and preserve diagnostic information. Avoid user interaction and long external operations within a transaction. Check partial failure, retry safety and concurrent updates where applicable.
 - Check syntax, module contexts, diagnostics and changed execution paths. Exercise success and relevant failure paths without altering live data. Return unclear contracts before making behavior-changing fixes.
 
+## Data guarantees
+
+Trace each relevant caller to the producer and the point of use. Within a controlled path, rely on properties established by construction or earlier validation, including implicit guarantees evident from the code. Do not recheck unchanged guarantees in helpers, repeat lookups or add defensive passes without a concrete failure path. Method visibility alone proves neither trust nor exposure.
+
+- Shared library routines (including БСП-style APIs) and application-facing entry points must validate the inputs their contract requires before relying on them. Cover user-controlled values, uncontrolled external sources and unverified legacy data at entry. Use existing enforced constraints or a common validator once per path. An independent caller must not bypass validation.
+- Ask what can violate the guarantee, what has changed since it was established, and which outcome, safety property or diagnostic the check protects. Combine needed checks with processing when safe. Keep a separate pass if required to prevent partial effects. Recheck only properties that may have changed, such as current ownership after a wait. Preserve required authorization, transaction and concurrency controls.
+- Preserve the failure cause. Log isolated deviations and continue only safe independent work. If corruption or false empty success is possible, stop the affected operation and preserve the prior valid result. Report material exceptions or gaps in existing evidence only.
+
 ## Method semantics
 
 Developer and Validator independently check new and changed methods and trace the affected operation through internal helpers, including unchanged predicates that determine selection, access, writes or acknowledgement. Apply this even when no export changed. Compare each relevant name and documented promise with the approved domain, actual condition, callers, return paths and effects. Where ambiguity exists, try a boundary value that separates plausible meanings.

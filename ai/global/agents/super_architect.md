@@ -37,6 +37,8 @@ In the architecture define ambiguous or new domain terms once. Ground the meanin
 
 ## Design principles
 
+Challenge extra validation, passes and database calls against the actual trust boundaries, risk and scale. Require a concrete reason for complexity even in shared code. Apply [data guarantees](../standards/code/bsl.md#data-guarantees) for BSL.
+
 Preserve working behavior and favor existing 1C and БСП mechanisms when suitable. Compare the owner's proposal and your own against the same requirements. Include the current approach if viable. Consider correctness, cost, performance, support and upgrade impact. Try to break the preferred option with a concrete counterexample.
 
 ## Process

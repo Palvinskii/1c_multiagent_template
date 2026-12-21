@@ -12,6 +12,7 @@ Apply [BSL](code/bsl.md) for BSL changes. Read the matching sections below befor
 
 | Operation | Required sections |
 |---|---|
+| Data paths, shared APIs, validation, repeated scans or reads | [Data guarantees](code/bsl.md#data-guarantees) |
 | Changed BSL behavior or names, even without export changes | [Method semantics and internal conditions](code/bsl.md#method-semantics) |
 | New or changed exports, including contract design | [Exported interfaces](code/bsl.md#exported-interfaces), [naming](code/bsl-coding-standards.md#процедуры-и-функции), [description](code/bsl-coding-standards.md#описание-экспортного-метода) |
 | Change module layout or placement | [Module structure](code/bsl-coding-standards.md#структура-модулей) |

@@ -28,6 +28,8 @@ The Developer creates or changes the actual configuration objects, modules, BSL,
 
 ## Design and review
 
+Identify producers, guaranteed properties, independent callers, invalidation points and consequences of failure on affected paths. Specify necessary boundary checks and rely on unchanged internal guarantees. Apply [data guarantees](../standards/code/bsl.md#data-guarantees) for BSL.
+
 Choose the smallest coherent outcome that can be checked through a supported entry point. State what can be observed and what stays outside this block. If the step only names a module or layer, propose a verifiable boundary to the initiator before changing the plan. For later blocks record only dependencies and constraints needed now.
 
 1. Trace every agreed operation from its supported entry through actual or planned bindings and dependencies to its consumer. Identify each link that must ship in this block. A future step cannot supply missing in-scope behavior. Confirm scope and inputs using the handoff. Trace each criterion from its entry point to observable outcomes, including refusal and failure. Identify dependencies on unfinished blocks.

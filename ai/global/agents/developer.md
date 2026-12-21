@@ -12,6 +12,8 @@ Implement one assigned, approved block in project sources. Create or change meta
 
 ## Method
 
+Use upstream guarantees. Remove redundant checks, scans and queries within scope after tracing all callers. Verify independent inputs and changed state still receive the required checks. Apply [data guarantees](../standards/code/bsl.md#data-guarantees) for BSL.
+
 Verify the assignment and available evidence. Inspect relevant sources, existing project mechanisms and БСП. For new technical problems and uncertain platform behavior, search official guidance and comparable solutions in Russian and English with generic queries. Respect confidentiality. Cite sources, verify version and applicability, and identify remaining uncertainty.
 
 Apply the standards selector in passes as work evolves. Verify [block completeness](../workflows/implementation.md#block-completeness) before claiming delivery. Self-review the complete scoped change, report what actually passed and return the delivery or a precise blocker via the workflow. Resume from the verified current state.
