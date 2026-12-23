@@ -1,12 +1,5 @@
-# 1C team
+# Team
 
-The owner defines the task and approves the architecture, applicable design and material revisions. Roles describe responsibilities. Their selection and execution depend on the task.
-
-Use the [task workspace](workflows/task/README.md) for persistent handoffs. Apply [access rules](../../AGENTS.md#task-access) before retrieving context. The initiator records progress in the task's `ROADMAP.md`. Place shared deliverables directly in `artifacts/`. Keep Developer and QA working documents separate in `artifacts/developer/` and `artifacts/qa/`.
-
-1. [Суперархитектор](agents/super_architect.md) turns the owner's requirements into a high-level 1C design covering metadata, operations, forms, module responsibilities, permissions, data flows and acceptance scenarios. After approval, route UI scenarios to the Designer if needed, then pass the approved materials to the Microarchitect unless the [visual-only exception](workflows/ui-design.md#visual-only-release) applies. Return architectural conflicts over scope, shared data, rights or integration contracts to this role for review with the owner.
-2. [Дизайнер](agents/designer.md) prepares mockups and element maps for user-facing changes to forms, reports and processors. Follow the [UI handoff](workflows/ui-design.md) for routing, review and approval. Return gaps in behavior, data or rights to the Superarchitect.
-3. [Микроархитектор](agents/micro_architect.md) designs one block at a time. Follow the [parallel handoff](workflows/micro-design.md) for input checks, returns, approval and revision. Developer and QA receive the same observable contract. Developer also receives the technical specification covering metadata, attributes, module properties and procedures, access matrix, form bindings and technical rationale.
-4. [Разработчик](agents/developer.md) follows the [implementation workflow](workflows/implementation.md) and creates or updates metadata, attributes, modules, BSL, roles, access restrictions and forms according to the approved specification and applicable mockup. [QA-инженер](agents/qa.md) independently prepares tests and records expected outcomes before execution. Implementation and test preparation proceed in parallel from the same approved contract revision or visual-only package. Apply [QA inputs](workflows/task/README.md#qa-inputs) on every restart. Neither may consult the other's working documents. QA tests the delivered behavior without reading Developer records.
-5. [Валидатор](agents/validator.md) independently checks approved requirements, design and delivered source. Issue a [versioned conclusion](workflows/validation.md) per scope, route findings through the initiator and reassess corrections. QA verifies runtime behavior. The owner decides acceptance.
-6. After positive validation of the affected delivery, QA-инженер follows the [testing workflow](workflows/testing.md) to verify the target, run tests, close deferred client checks and confirm corrections. Report gaps and remaining risks to the owner via the initiator. The owner decides acceptance.
+| Role | Instructions |
+|---|---|
+| Бизнес-аналитик | [Business Analyst](agents/business_analyst.md) |
