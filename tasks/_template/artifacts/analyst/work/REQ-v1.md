@@ -4,7 +4,7 @@ version: 1
 status: черновик
 author: analyst
 based_on: [TASK.md, DECISIONS.md]
-instruction_version: 2
+instruction_version: 3
 approved_by:
 approved_date:
 ---
